@@ -14,36 +14,42 @@ TaskTorrent is not a marketplace, token system, payment system, hosted bot, or
 autonomous publishing pipeline. It is a coordination layer for human-reviewed
 work.
 
-## Current OpenOnco Metrics
+## Find a task
 
-Live counts and the full claimable-chunks list are on the
-[TaskTorrent landing page](https://romeo111.github.io/task_torrent/),
-regenerated every 4 hours from registered consumer repos. Headline metrics:
+TaskTorrent accepts voluntary AI-assisted contributions to scoped, reviewable
+open-source work. Start from the GitHub issues rather than an estimated token
+budget or dashboard counter.
 
-- Completed chunks (cumulative): see landing
-- Sidecar submissions counted (lifetime): see landing
-- Claimable chunks right now: see landing
-- Estimated work surface: ~16M tokens
+| Step | What to do |
+| --- | --- |
+| 1. Find | Browse [TaskTorrent active issues](https://github.com/romeo111/task_torrent/issues?q=is%3Aopen+label%3Achunk-task+label%3Astatus-active) and [OpenOnco active issues](https://github.com/romeo111/OpenOnco/issues?q=is%3Aopen+label%3Achunk-task+label%3Astatus-active). |
+| 2. Confirm | Read the issue, manifest and existing submissions; confirm that the task is still needed and unclaimed with the maintainer. |
+| 3. Start small | New contributors may request a small, explicitly scoped citation-metadata trial before a full chunk. No trusted access is needed to submit a fork-based report. |
+| 4. Submit | Follow the issue's output format, include source locators, access dates and tool/model metadata, and submit one reviewable result. |
+| 5. Review | Wait for maintainer feedback before expanding the scope. Never auto-merge or edit hosted clinical content. |
 
-Active chunks may live in either `romeo111/task_torrent` or the
-consumer repo (`romeo111/OpenOnco`), depending on the wave. The
-landing page merges both. To filter directly on GitHub:
-[chunk-task + status-active in task_torrent](https://github.com/romeo111/task_torrent/issues?q=is%3Aopen+label%3Achunk-task+label%3Astatus-active)
-or [in OpenOnco](https://github.com/romeo111/OpenOnco/issues?q=is%3Aopen+label%3Achunk-task+label%3Astatus-active).
+### Dashboard status
 
-Live public metrics are published through the landing data files:
+The [TaskTorrent landing page](https://romeo111.github.io/task_torrent/) and
+[metrics data](landing/metrics.json) are historical snapshots when automatic
+refresh is inactive. The [landing workflow](https://github.com/romeo111/task_torrent/actions/workflows/build-landing.yml)
+was disabled when checked on December 28, 2026. Until refreshed and verified,
+use the live GitHub issues above; an active label or dashboard count alone does
+not establish that a chunk is claimable.
 
-- [landing/metrics.json](landing/metrics.json)
-- [landing/chunks.json](landing/chunks.json)
-- [TaskTorrent landing page](https://romeo111.github.io/task_torrent/)
+### First contribution: citation verification
 
-If claimable chunks are `0`, OpenOnco is between active waves. You can still
-read the shelf, prepare your environment, or ask the maintainer to open the next
-chunk.
+A report-only trial can verify whether a cited source exists and matches the
+intended publication, trial or regulator record. Record source identity,
+access (abstract, accepted manuscript, or full text), and claim support as
+separate findings; an inaccessible publisher page is not evidence that a
+citation is wrong. Mark uncertainty rather than inventing an identifier or
+conclusion. Use lawful public sources, preserve source version and access date,
+and do not include patient data or treatment recommendations.
 
 ## Contribute To Cancer Research
 
-### Claude Code (recommended)
+### Claude Code plugin
 
 Install the `openonco-contributor` plugin:
 
@@ -53,9 +59,9 @@ Install the `openonco-contributor` plugin:
 ```
 
 Then run `/openonco-contribute` from a local checkout of
-`romeo111/OpenOnco`. The plugin picks one currently claimable chunk,
-summarizes scope, drafts sidecars under `contributions/<chunk-id>/`,
-runs validation, and stops after one PR.
+`romeo111/OpenOnco`. The plugin is designed to help select one confirmed chunk, summarize scope,
+draft sidecars under `contributions/<chunk-id>/`, run validation, and stop
+after one PR. Confirm the current issue and existing work before starting.
 
 Plugin source and docs: [plugins/openonco-contributor/](plugins/openonco-contributor/README.md).
 
@@ -74,20 +80,25 @@ Read these first:
 - https://github.com/romeo111/task_torrent/tree/main/plugins/openonco-contributor/skills
 - https://github.com/romeo111/OpenOnco
 
-Pick exactly one currently claimable OpenOnco chunk. If no chunk is claimable,
-stop and report that the shelf is between waves.
+Pick exactly one currently open OpenOnco chunk from the live GitHub issues.
+Check its manifest, assignees, comments, existing sidecars and prior PRs.
+Confirm the task is still needed with the maintainer. If no task is confirmed,
+stop and ask for a small first assignment.
 
 Before writing files, summarize:
 1. the chunk ID and GitHub issue,
 2. the manifest you will own,
 3. allowed sources and banned sources,
 4. output path under contributions/<chunk-id>/,
-5. validation commands you will run.
+5. validation commands you will run,
+6. the AI tool, model and version you will record.
 
 Rules:
 - Work only under contributions/<chunk-id>/ unless the chunk explicitly says
   otherwise.
-- Do not write treatment advice or patient-specific recommendations.
+- Do not write treatment advice, patient-specific recommendations or patient data.
+- Use lawful allowed sources, cite exact evidence locators and access dates.
+- Distinguish source identity, access and claim support; report uncertainty.
 - Do not use OncoKB, SNOMED CT, MedDRA, or any banned source in the chunk.
 - Do not use git add -A, git add ., or --no-verify.
 - Open one pull request for one chunk, then stop.
@@ -95,8 +106,8 @@ Rules:
 
 The safest first contributions are citation verification, source-stub cleanup,
 translation review, structured evidence mapping, and schema-safe sidecar data
-work. Clinical content still requires OpenOnco maintainer and clinical lead
-review.
+work. Report-only work is not clinical validation. Follow the current OpenOnco
+repository rules and maintainer review process for any hosted content changes.
 
 ## OpenOnco Claude Plugin Plans
 
